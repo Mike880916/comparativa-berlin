@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Berlín: Alpadia vs English Path — Comparativa Premium | We Study World</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+  :root {
+    --german-black: #1A1A1A;
+    --german-red: #E3000F;
+    --german-gold: #FFCC00;
+    --bg-light: #F8F9FA;
+    --card-bg: #FFFFFF;
+    --text-main: #333333;
+    --text-muted: #666666;
+    --border-color: #EAEAEA;
+    --shadow-sm: 0 4px 6px rgba(0,0,0,0.05);
+    --shadow-lg: 0 10px 30px rgba(0,0,0,0.08);
+    --shadow-hover: 0 20px 40px rgba(0,0,0,0.12);
+    --wsw-green: #009A44;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  
+  body {
+    background: var(--bg-light);
+    color: var(--text-main);
+    font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-weight: 700;
+  }
+
+  .container {
+    max-width: 1000px;
+    margin: 40px auto;
+    background: var(--card-bg);
+    box-shadow: var(--shadow-lg);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  /* --- HEADER & LOGO --- */
+  .logo-section {
+    background: var(--german-black);
+    padding: 25px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 4px solid var(--german-red);
+  }
+
+  .wsw-logo img {
+    height: 110px; 
+    display: block;
+    transition: transform 0.3s ease;
+  }
+  
+  .wsw-logo img:hover {
+      transform: scale(1.05);
+  }
+
+  .header {
+    background: linear-gradient(135deg, var(--german-black) 0%, #333333 100%);
+    color: white;
+    padding: 60px 40px;
+    text-align: center;
+    position: relative;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, var(--german-black) 33.3%, var(--german-red) 33.3%, var(--german-red) 66.6%, var(--german-gold) 66.6%);
+  }
+
+  .header h1 {
+    font-size: 46px;
+    font-weight: 900;
+    margin-bottom: 15px;
+    letter-spacing: -1px;
+  }
+
+  .header h1 span {
+      color: var(--german-gold);
+  }
+
+  .header .subtitle {
+    font-size: 20px;
+    color: #DDDDDD;
+    font-weight: 400;
+  }
+
+  /* --- PERFIL ESTUDIANTE --- */
+  .student-card {
+    background: white;
+    margin: -30px 40px 30px;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    z-index: 10;
+    border-top: 4px solid var(--german-gold);
+  }
+
+  .student-card h2 {
+    color: var(--german-black);
+    font-size: 22px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .student-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+  }
+
+  .student-item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .student-item .label {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .student-item .value {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--german-black);
+  }
+
+  /* --- SECCIONES GLOBALES --- */
+  .section {
+    padding: 50px 40px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .section:nth-child(even) {
+    background: var(--bg-light);
+  }
+
+  .section-title {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--german-black);
+    margin-bottom: 40px;
+    text-align: center;
+  }
+
+  /* --- GRID COMPARATIVO (ESCUELAS) --- */
+  .comparison-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+
+  .school-card {
+    background: white;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 30px;
+    transition: all 0.4s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .school-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--german-red);
+  }
+
+  .school-card.highlight {
+    border: 2px solid var(--german-red);
+  }
+
+  .badge-promo {
+    position: absolute;
+    top: -15px;
+    right: 20px;
+    background: var(--german-red);
+    color: white;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 4px 10px rgba(227,0,15,0.3);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+  }
+
+  .school-header {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .school-name {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--german-black);
+    margin-bottom: 5px;
+  }
+
+  .school-location {
+    font-size: 14px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  /* MAPAS INTERACTIVOS */
+  .map-container {
+    width: 100%;
+    height: 200px;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+    background: #f0f0f0;
+  }
+  
+  .map-container iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+  }
+
+  /* Precio Box */
+  .price-box {
+    background: var(--bg-light);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+  }
+
+  .price-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 5px;
+  }
+
+  .price-amount {
+    font-size: 38px;
+    font-weight: 900;
+    color: var(--german-black);
+  }
+
+  .price-details {
+    font-size: 13px;
+    color: var(--german-red);
+    font-weight: 700;
+    margin-top: 5px;
+  }
+
+  /* Qué incluye */
+  .includes-list {
+    background: white;
+    border: 1px dashed #ccc;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 13px;
+  }
+  
+  .includes-list strong {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--german-black);
+      font-size: 14px;
+      font-weight: 700;
+  }
+  
+  .includes-list ul {
+      list-style: none;
+      padding-left: 0;
+  }
+  
+  .includes-list li {
+      margin-bottom: 3px;
+      color: var(--text-muted);
+  }
+  
+  .includes-list li::before {
+      content: '+ ';
+      color: var(--wsw-green);
+      font-weight: bold;
+  }
+
+  /* Metodología y Reviews */
+  .methodology-box {
+      margin-bottom: 20px;
+  }
+  
+  .methodology-box h4 {
+      font-size: 15px;
+      margin-bottom: 8px;
+      color: var(--german-black);
+      font-weight: 700;
+  }
+  
+  .methodology-box p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.5;
+  }
+
+  .review-card {
+      background: #F4F6F8;
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 25px;
+      position: relative;
+      flex-grow: 1;
+  }
+  
+  .review-card::before {
+      content: '"';
+      position: absolute;
+      top: 5px;
+      left: 10px;
+      font-size: 40px;
+      color: #E2E8F0;
+      font-family: serif;
+      line-height: 1;
+  }
+  
+  .stars {
+      color: #FFB800;
+      font-size: 14px;
+      margin-bottom: 8px;
+      padding-left: 20px;
+  }
+  
+  .review-text {
+      font-size: 13px;
+      font-style: italic;
+      color: var(--text-main);
+      margin-bottom: 8px;
+      padding-left: 20px;
+      position: relative;
+      z-index: 2;
+  }
+  
+  .review-author {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: right;
+  }
+
+  .btn-website {
+    display: block;
+    text-align: center;
+    padding: 14px;
+    border-radius: 8px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s;
+    border: 2px solid var(--german-black);
+    color: var(--german-black);
+    margin-top: auto;
+  }
+
+  .btn-website:hover {
+    background: var(--german-black);
+    color: white;
+  }
+
+  /* --- HACK DEL TRANSPORTE --- */
+  .hack-box {
+      background: linear-gradient(to right, #1A1A1A, #333333);
+      border-radius: 12px;
+      padding: 30px;
+      color: white;
+      margin-top: 40px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      box-shadow: var(--shadow-lg);
+  }
+  
+  .hack-icon {
+      font-size: 40px;
+      color: var(--german-gold);
+  }
+  
+  .hack-content h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--german-gold);
+      margin-bottom: 5px;
+  }
+  
+  .hack-content p {
+      font-size: 15px;
+      color: #EAEAEA;
+  }
+
+  /* --- CHECKLIST INTERACTIVO --- */
+  .checklist-container {
+      background: white;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 30px;
+      margin-top: 30px;
+  }
+  
+  .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--border-color);
+      transition: all 0.3s;
+  }
+  
+  .checklist-item:last-child {
+      border-bottom: none;
+  }
+  
+  .checklist-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--text-muted);
+      border-radius: 6px;
+      cursor: pointer;
+      position: relative;
+      margin-top: 2px;
+      flex-shrink: 0;
+      transition: all 0.2s;
+  }
+  
+  .checklist-item input[type="checkbox"]:checked {
+      background-color: var(--wsw-green);
+      border-color: var(--wsw-green);
+  }
+  
+  .checklist-item input[type="checkbox"]:checked::after {
+      content: '✓';
+      color: white;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 16px;
+      font-weight: bold;
+  }
+  
+  .checklist-item label {
+      cursor: pointer;
+      font-size: 16px;
+      color: var(--german-black);
+      font-weight: 500;
+      transition: all 0.3s;
+  }
+  
+  .checklist-item input[type="checkbox"]:checked + label {
+      color: var(--text-muted);
+      text-decoration: line-through;
+  }
+  
+  .step-highlight {
+      color: var(--german-red);
+      font-weight: 700;
+  }
+
+  /* --- ACORDEONES (ESTRATEGIA MIGRATORIA) --- */
+  .accordion-wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+  }
+
+  .accordion-item {
+    margin-bottom: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    overflow: hidden;
+    background: white;
+  }
+
+  .accordion-header {
+    padding: 20px 25px;
+    background: white;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--german-black);
+    transition: background 0.3s;
+  }
+
+  .accordion-header:hover {
+    background: var(--bg-light);
+  }
+
+  .accordion-header i {
+    transition: transform 0.3s;
+    color: var(--german-red);
+  }
+
+  .accordion-item.active .accordion-header i {
+    transform: rotate(180deg);
+  }
+
+  .accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out;
+    background: var(--bg-light);
+  }
+
+  .accordion-item.active .accordion-content {
+    max-height: 1000px;
+  }
+
+  .accordion-inner {
+    padding: 25px;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .alert-box {
+    background: #FFF3CD;
+    border-left: 4px solid #FFC107;
+    padding: 15px 20px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+  }
+
+  .alert-box.danger {
+      background: #F8D7DA;
+      border-left-color: var(--german-red);
+  }
+  
+  .alert-title {
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--german-black);
+  }
+
+  /* --- CONTACTO / FOOTER --- */
+  .contact-section {
+    background: var(--bg-light);
+    padding: 60px 40px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .btn-agenda {
+      display: inline-block;
+      background: var(--german-black);
+      color: white;
+      padding: 18px 40px;
+      border-radius: 50px;
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+      margin-top: 20px;
+      transition: all 0.3s;
+      box-shadow: var(--shadow-lg);
+  }
+  
+  .btn-agenda i {
+      margin-right: 10px;
+      color: var(--german-gold);
+  }
+  
+  .btn-agenda:hover {
+      background: var(--wsw-green);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+  }
+
+  /* WIDGET WHATSAPP FLOTANTE */
+  .float-wsp {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 30px;
+    right: 30px;
+    background-color: #25d366;
+    color: #FFF;
+    border-radius: 50px;
+    text-align: center;
+    font-size: 30px;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.3s;
+    animation: bounce 2s infinite;
+  }
+
+  .float-wsp:hover {
+      background-color: #128C7E;
+      transform: scale(1.1);
+  }
+
+  @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+      40% {transform: translateY(-10px);}
+      60% {transform: translateY(-5px);}
+  }
+  
+  .footer {
+    background: var(--german-black);
+    color: white;
+    text-align: center;
+    padding: 30px;
+    font-size: 14px;
+    border-top: 1px solid #333333;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .comparison-grid {
+      grid-template-columns: 1fr;
+    }
+    .header {
+        padding: 40px 20px;
+    }
+    .header h1 {
+        font-size: 32px;
+    }
+    .section {
+        padding: 40px 20px;
+    }
+    .student-card {
+        margin: -20px 20px 30px;
+    }
+    .hack-box {
+        flex-direction: column;
+        text-align: center;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="logo-section">
+    <div class="wsw-logo">
+      <img src="https://i.postimg.cc/jdMQgwch/3-Logo-Blanco.png" alt="We Study World">
+    </div>
+    <div style="font-size: 35px;">🇩🇪</div>
+  </div>
+
+  <div class="header">
+    <h1>TU PROYECTO EN <span>BERLÍN</span></h1>
+    <div class="subtitle">Análisis Estratégico: Alpadia vs English Path</div>
+  </div>
+
+  <div class="student-card">
+    <h2><i class="fa-solid fa-user-astronaut"></i> Perfil de la Estudiante</h2>
+    <div class="student-grid">
+      <div class="student-item">
+        <span class="label">Nombre</span>
+        <span class="value">Samantha Robles</span>
+      </div>
+      <div class="student-item">
+        <span class="label">Edad / Origen</span>
+        <span class="value">30 años • Mexicana 🇲🇽</span>
+      </div>
+      <div class="student-item">
+        <span class="label">Objetivo Principal</span>
+        <span class="value">Estudiar 6 meses y establecerse cerca de su pareja</span>
+      </div>
+      <div class="student-item">
+        <span class="label">Nivel / Programa</span>
+        <span class="value">Alemán Básico • 24 Semanas (Intensivo)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">Análisis y Metodología</h2>
+    
+    <div class="comparison-grid">
+      
+      <div class="school-card highlight">
+        <div class="badge-promo">🔥 PROMO VENCE FEB 21</div>
+        
+        <div class="school-header">
+          <h3 class="school-name">Alpadia Berlin</h3>
+          <div class="school-location"><i class="fa-solid fa-location-dot"></i> Barrio Schöneberg</div>
+        </div>
+
+        <div class="map-container">
+            <iframe src="https://maps.google.com/maps?q=Alpadia%20Berlin,%20Hauptstra%C3%9Fe%2023-24,%20Berlin&t=&z=14&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+        </div>
+
+        <div class="price-box">
+          <div class="price-label">Inversión Total (24 Semanas)</div>
+          <div class="price-amount">€4,363<span style="font-size: 20px;">.77</span></div>
+          <div class="price-details">Ahorras €792.00 con la promo actual</div>
+        </div>
+
+        <div class="includes-list">
+            <strong>¿Qué incluye esta cotización?</strong>
+            <ul>
+                <li>Curso Semi-Intensivo 25 lecciones/sem</li>
+                <li>Application Fee (€90)</li>
+                <li>Suplemento Temporada Alta (€360)</li>
+                <li>Seguro Médico GuardMe (€385.77)</li>
+                <li><em>*Descuentos especiales ya aplicados</em></li>
+            </ul>
+        </div>
+
+        <div class="methodology-box">
+            <h4><i class="fa-solid fa-book-open"></i> Metodología (Estilo Suizo)</h4>
+            <p>Enfoque muy estructurado. Aunque es comunicativo, hacen mucho énfasis en corregir tu pronunciación. Al tener salones pequeños (máx. 14 alumnos), el profesor trabaja tus debilidades personalmente.</p>
+        </div>
+
+        <div class="review-card">
+            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <p class="review-text">"El trato de los profesores es increíble, tienen mucha paciencia. Además el barrio es hermoso, te sientes seguro y como un verdadero local."</p>
+            <div class="review-author">— Opinión de Estudiante Internacional</div>
+        </div>
+
+        <a href="https://www.alpadia.com/en/language-courses/german/germany/berlin" target="_blank" class="btn-website">Ver Web Oficial de Alpadia</a>
+      </div>
+
+      <div class="school-card">
+        
+        <div class="school-header">
+          <h3 class="school-name">English Path (EP)</h3>
+          <div class="school-location"><i class="fa-solid fa-location-dot"></i> Barrio Moabit</div>
+        </div>
+
+        <div class="map-container">
+            <iframe src="https://maps.google.com/maps?q=English%20Path%20Berlin,%20Alt-Moabit%2096C&t=&z=14&ie=UTF8&iwloc=&output=embed" loading="lazy"></iframe>
+        </div>
+
+        <div class="price-box" style="background: white;">
+          <div class="price-label">Inversión Total (24 Semanas)</div>
+          <div class="price-amount">€4,405<span style="font-size: 20px;">.77</span></div>
+          <div class="price-details" style="color: var(--text-muted);">Promo válida hasta Marzo 31</div>
+        </div>
+
+        <div class="includes-list">
+            <strong>¿Qué incluye esta cotización?</strong>
+            <ul>
+                <li>Curso Semi-Intensivo 25 lecciones/sem</li>
+                <li>Registration Fee (€70)</li>
+                <li>Material de Estudio (€200)</li>
+                <li>Bank Transfer Fee (€30)</li>
+                <li>Seguro Médico GuardMe (€385.77)</li>
+            </ul>
+        </div>
+
+        <div class="methodology-box">
+            <h4><i class="fa-solid fa-laptop"></i> Metodología (Estilo Innovador)</h4>
+            <p>Centrado en la interacción y la tecnología. Usan simulaciones reales y debates con pantallas interactivas en las aulas. Ideal para romper el hielo y hablar alemán sin miedo.</p>
+        </div>
+
+        <div class="review-card">
+            <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+            <p class="review-text">"Las instalaciones son de última generación. Lo que más me gustó fue la mezcla de culturas y las actividades de integración después de clases."</p>
+            <div class="review-author">— Opinión de Estudiante Internacional</div>
+        </div>
+
+        <a href="https://www.englishpath.com/destinations/europe/berlin/" target="_blank" class="btn-website">Ver Web Oficial de EP</a>
+      </div>
+
+    </div>
+
+    <div class="hack-box">
+        <div class="hack-icon"><i class="fa-solid fa-train-subway"></i></div>
+        <div class="hack-content">
+            <h3>El "Hack" de We Study World: Deutschland-Ticket</h3>
+            <p>Ya que te vas a mover mucho por la ciudad, debes conocer este pase. Por solo <strong>€49 al mes</strong>, puedes usar de forma ilimitada casi todo el transporte público de Berlín (U-Bahn, S-Bahn, buses) e incluso trenes regionales en toda Alemania. ¡Es un ahorro gigante!</p>
+        </div>
+    </div>
+
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">⚖️ Claridad Migratoria (Muy Importante)</h2>
+    
+    <div class="accordion-wrapper">
+        
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span>1. Tu Plan Actual: Visa de Idiomas (§ 16f)</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-inner">
+                    <p style="margin-bottom: 15px;">Las dos opciones cotizadas están diseñadas para la <strong>Visa de Curso de Idiomas</strong>. Es perfecta para vivir en Berlín 6 meses, estudiar intensivamente y estar cerca de tu pareja.</p>
+                    <ul style="margin-left: 20px; margin-bottom: 15px;">
+                        <li><strong>✅ Beneficio laboral:</strong> Puedes trabajar a medio tiempo (aprox. 20 horas/semana) en un empleo local formal.</li>
+                        <li><strong>⚠️ Regla de Oro:</strong> Al terminar tus 6 meses, <strong>debes regresar a México</strong>. Esta visa NO se puede extender ni cambiar a un visado universitario desde adentro de Alemania.</li>
+                    </ul>
+                    <div class="alert-box danger">
+                        <div class="alert-title"><i class="fa-solid fa-triangle-exclamation"></i> Cuidado con el Freelance</div>
+                        <p>Por ley alemana, los estudiantes internacionales tienen prohibido trabajar como autónomos o *freelance* para el extranjero. Solo se permite empleo dependiente local.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span>2. ¿Y si decides quedarte a la Universidad?</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-inner">
+                    <p style="margin-bottom: 15px;">Si tu idea a futuro es no regresar a México y entrar a una universidad pública alemana para seguir Pedagogía, el proceso cambia radicalmente y no es automático.</p>
+                    <ul style="margin-left: 20px; margin-bottom: 15px;">
+                        <li>Tu título de bachillerato (Prepa) será evaluado rigurosamente.</li>
+                        <li>Probablemente te exigirán cursar un <strong>Studienkolleg</strong> (1 año de preparación académica obligatoria).</li>
+                        <li>Para entrar al Studienkolleg, necesitas un nivel de alemán B2 o C1, lo cual toma más de 6 meses de estudio.</li>
+                    </ul>
+                    <div class="alert-box">
+                        <div class="alert-title"><i class="fa-solid fa-lightbulb"></i> Nuestra Recomendación</div>
+                        <p>Toma este curso de 6 meses como un "periodo de prueba". Conoce Berlín, avanza en el idioma y, si decides enfrentar el reto universitario, regresarás a México con un nivel sólido para iniciar tu proceso *Pathway* correctamente.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                <span>3. Requisito de Solvencia (Cuenta Bloqueada)</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </div>
+            <div class="accordion-content">
+                <div class="accordion-inner">
+                    <p>Para que la embajada alemana apruebe tu visa, debes demostrar que tienes los fondos suficientes para vivir allá durante tu curso.</p>
+                    <p style="margin-top: 10px;"><strong>El gobierno exige:</strong> Depositar <strong>€992 EUR por cada mes</strong> de estadía en una cuenta bloqueada (Sperrkonto) a tu nombre. Para 6 meses, el total a demostrar es de <strong>€5,952 EUR</strong>, independiente del pago de la escuela.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">🚀 Próximos Pasos de Acción</h2>
+    <p style="text-align: center; color: var(--text-muted); margin-top: -30px; margin-bottom: 30px;">Sigue esta ruta para asegurar tu viaje a Alemania sin estrés.</p>
+
+    <div class="checklist-container">
+        
+        <div class="checklist-item">
+            <input type="checkbox" id="step1">
+            <label for="step1">Definir la escuela (Alpadia o English Path).</label>
+        </div>
+        
+        <div class="checklist-item">
+            <input type="checkbox" id="step2">
+            <label for="step2">Pagar registro de la escuela para apartar el cupo <span class="step-highlight">(Alpadia: €90 EUR / EP: €70 EUR)</span>.</label>
+        </div>
+
+        <div class="checklist-item">
+            <input type="checkbox" id="step3">
+            <label for="step3">Enviar formulario de registro diligenciado y copia de tu pasaporte.</label>
+        </div>
+
+        <div class="checklist-item">
+            <input type="checkbox" id="step4">
+            <label for="step4">Esperar Carta de Oferta (LOA) oficial de la escuela.</label>
+        </div>
+
+        <div class="checklist-item">
+            <input type="checkbox" id="step5">
+            <label for="step5">Pagar depósito o curso completo según la política de la escuela.</label>
+        </div>
+
+        <div class="checklist-item">
+            <input type="checkbox" id="step6">
+            <label for="step6">Contacto estratégico con nuestros aliados de visa.</label>
+        </div>
+
+        <div class="checklist-item">
+            <input type="checkbox" id="step7">
+            <label for="step7">Avanzar con documentación de visa (incluyendo apertura de la Cuenta Bloqueada).</label>
+        </div>
+
+        <div class="checklist-item">
+            <input type="checkbox" id="step8">
+            <label for="step8">Enviar aplicación formal de visa a la Embajada Alemana.</label>
+        </div>
+
+        <div class="checklist-item">
+            <input type="checkbox" id="step9">
+            <label for="step9">¡Recibir respuesta positiva de tu visa! 🎉</label>
+        </div>
+
+        <div class="checklist-item">
+            <input type="checkbox" id="step10">
+            <label for="step10">Comprar tiquetes aéreos y prepararte para tu llegada a Berlín.</label>
+        </div>
+
+    </div>
+  </div>
+
+  <div class="contact-section">
+    <h2 style="font-size: 28px; font-weight: 900; color: var(--german-black); margin-bottom: 10px;">¿Qué día te viene mejor que revisemos esto juntos?</h2>
+    <p style="color: var(--text-muted); margin-bottom: 30px;">Hagamos una videollamada para resolver dudas y elegir la mejor opción.</p>
+    
+    <a href="https://wa.me/573150744990?text=Hola%20Mike,%20ya%20revisé%20la%20comparativa%20de%20Berlín.%20Me%20gustaría%20agendar%20una%20videollamada." class="btn-agenda" target="_blank">
+        <i class="fa-solid fa-calendar-check"></i> Agendar Videollamada con Mike
+    </a>
+  </div>
+
+  <div class="footer">
+    <strong>Con We no hay fronteras. 🌎</strong><br>
+    <span style="color: #AAAAAA; margin-top:8px; display:block;">We Study World · Agencia de Estudios en el Exterior · westudyworld.com</span>
+  </div>
+
+</div>
+
+<a href="https://wa.me/573150744990?text=Hola%20Mike,%20estoy%20revisando%20la%20comparativa%20de%20Alemania%20y%20tengo%20una%20duda" class="float-wsp" target="_blank">
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<script>
+    function toggleAccordion(element) {
+        const item = element.parentElement;
+        const isActive = item.classList.contains('active');
+        
+        const allItems = document.querySelectorAll('.accordion-item');
+        allItems.forEach(i => i.classList.remove('active'));
+
+        if (!isActive) {
+            item.classList.add('active');
+        }
+    }
+</script>
+
+</body>
+</html>
